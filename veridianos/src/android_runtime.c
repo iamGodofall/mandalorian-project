@@ -44,6 +44,11 @@ int android_runtime_init(void) {
 }
 
 int android_app_load(const char *apk_path, void **art_context) {
+    if (!apk_path || !art_context) {
+        printf("[Android ERROR] Invalid APK path or context\n");
+        return -1;
+    }
+
     printf("Loading Android APK: %s\n", apk_path);
 
     if (android_app_count >= 10) {
@@ -84,6 +89,11 @@ int android_app_load(const char *apk_path, void **art_context) {
 int android_app_launch(void *art_context) {
     android_app_context_t *app = (android_app_context_t *)art_context;
 
+    if (!app) {
+        printf("[Android ERROR] Invalid Android context\n");
+        return -1;
+    }
+
     printf("Launching Android app: %s\n", app->package_name);
 
     // Launch app in ART
@@ -99,6 +109,11 @@ int android_app_launch(void *art_context) {
 
 int android_app_terminate(void *art_context) {
     android_app_context_t *app = (android_app_context_t *)art_context;
+
+    if (!app) {
+        printf("[Android ERROR] Invalid Android context\n");
+        return -1;
+    }
 
     printf("Terminating Android app: %s\n", app->package_name);
 

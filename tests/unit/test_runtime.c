@@ -5,46 +5,15 @@
 
 #include "../../veridianos/include/u_runtime.h"
 
-// Mock functions for platform-specific runtimes
-int android_runtime_init(void) {
-    return 0;
-}
-
-int ios_runtime_init(void) {
-    return 0;
-}
-
-int android_app_load(const char *apk_path, void **art_context) {
-    *art_context = (void *)0x12345678; // Mock context
-    return 0;
-}
-
-int android_app_launch(void *art_context) {
-    return 0;
-}
-
-int android_app_terminate(void *art_context) {
-    return 0;
-}
-
-int ios_app_load(const char *ipa_path, void **ios_context) {
-    *ios_context = (void *)0x87654321; // Mock context
-    return 0;
-}
-
-int ios_app_launch(void *ios_context) {
-    return 0;
-}
-
 // Test fixtures
-static void setup_runtime(void **state) {
+static int setup_runtime(void **state) {
     (void)state; // Unused
-    // Reset global state if needed
+    return 0;
 }
 
-static void teardown_runtime(void **state) {
+static int teardown_runtime(void **state) {
     (void)state; // Unused
-    // Cleanup if needed
+    return 0;
 }
 
 // Test u_runtime_init
@@ -284,6 +253,9 @@ static void test_ios_show_notification_success(void **state) {
 
 static void test_u_get_notifications_empty(void **state) {
     (void)state;
+
+    // The queue is global, so drop anything earlier tests left behind
+    u_clear_notifications(100);
 
     universal_notification_t notifications[10];
     int result = u_get_notifications(notifications, 10);
