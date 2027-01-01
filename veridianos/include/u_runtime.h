@@ -86,11 +86,26 @@ int u_runtime_get_stats(uint64_t *total_memory, uint64_t *used_memory, uint32_t 
 int android_runtime_init(void);
 int android_app_load(const char *apk_path, void **art_context);
 int android_app_launch(void *art_context);
+int android_app_terminate(void *art_context);
+int android_show_notification(const char *title, const char *text);
 
 // iOS Runtime API
 int ios_runtime_init(void);
 int ios_app_load(const char *ipa_path, void **ios_context);
 int ios_app_launch(void *ios_context);
+int ios_show_notification(const char *title, const char *body);
+
+// Universal Notification System
+typedef struct {
+    char app_name[64];
+    char title[128];
+    char message[256];
+    uint64_t timestamp;
+    int priority; // 0=low, 1=normal, 2=high
+} universal_notification_t;
+
+int u_get_notifications(universal_notification_t *notifications, int max_count);
+void u_clear_notifications(int count);
 
 // App Sandboxing API
 int app_sandbox_init(void);

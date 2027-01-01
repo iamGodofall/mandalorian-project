@@ -60,7 +60,9 @@ int ed25519_verify(const uint8_t *signature, const uint8_t *message,
     /* crypto_sign_open verifies sm = signature || message against pk and
      * returns 0 when the signature is valid for that message and key. */
     memcpy(ed25519_sm, signature, 64);
-    memcpy(ed25519_sm + 64, message, message_len);
+    if (message_len > 0) {
+        memcpy(ed25519_sm + 64, message, message_len);
+    }
     if (crypto_sign_ed25519_tweet_open(ed25519_m, &mlen, ed25519_sm,
                                        (unsigned long long)(64 + message_len),
                                        public_key) != 0) {

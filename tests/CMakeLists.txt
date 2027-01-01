@@ -80,6 +80,9 @@ find_path(CMOCKA_INCLUDE_DIR cmocka.h)
 
 if(CMOCKA_LIBRARY AND CMOCKA_INCLUDE_DIR)
     message(STATUS "cmocka found - building unit tests that depend on it")
+    # test_crypto and test_security exercise mock functions defined inside the
+    # test files themselves. They pass or fail without touching project code,
+    # so they are NOT evidence that the project's crypto or security works.
     foreach(t test_crypto test_ledger test_runtime test_security test_performance)
         add_executable(${t} unit/${t}.c)
         target_include_directories(${t} PRIVATE ${CMOCKA_INCLUDE_DIR})

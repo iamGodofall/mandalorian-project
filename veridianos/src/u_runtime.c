@@ -96,6 +96,14 @@ int u_app_install(const char *app_path, app_type_t type) {
         }
     }
 
+    // The package has to match the runtime that will load it
+    const char *extension = strrchr(app_path, '.');
+    const char *expected = type == APP_TYPE_ANDROID ? ".apk" : ".ipa";
+    if (!extension || strcmp(extension, expected) != 0) {
+        printf("[UAR ERROR] Unsupported app format: %s\n", app_path);
+        return -1;
+    }
+
     // Load app based on type
     void *runtime_context = NULL;
     int load_result = -1;
@@ -355,14 +363,6 @@ int ios_app_launch(void *ios_context) {
 // Forwards notifications from Android/iOS apps to system notification center
 
 #define MAX_NOTIFICATIONS 100
-
-typedef struct {
-    char app_name[64];
-    char title[128];
-    char message[256];
-    uint64_t timestamp;
-    int priority; // 0=low, 1=normal, 2=high
-} universal_notification_t;
 
 static universal_notification_t notification_queue[MAX_NOTIFICATIONS];
 static int notification_count = 0;

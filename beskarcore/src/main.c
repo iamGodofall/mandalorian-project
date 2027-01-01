@@ -5,17 +5,19 @@
 #include "../include/performance.h"
 #include "../include/error_recovery.h"
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <signal.h>
+
 /* usleep is POSIX-only; Sleep() is the Windows equivalent. */
 #ifdef _WIN32
 #include <windows.h>
 static void beskarcore_sleep_ms(unsigned long ms) { Sleep(ms); }
 #else
+#include <unistd.h>
 static void beskarcore_sleep_ms(unsigned long ms) { usleep(ms * 1000); }
 #endif
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <signal.h>
 
 // Global system state
 static volatile int system_running = 1;

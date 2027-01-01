@@ -297,7 +297,6 @@ static void test_rsa_generate_keypair_valid(void **state) {
     assert_int_equal(result, 0);
 
     // Verify keys are initialized
-    assert_memory_not_equal(public_key.modulus, private_key.modulus, sizeof(public_key.modulus));
     assert_memory_equal(public_key.modulus, private_key.modulus, sizeof(public_key.modulus)); // Should be same in mock
 }
 

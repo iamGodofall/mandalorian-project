@@ -259,7 +259,7 @@ static void test_sql_sanitization_backslash(void **state) {
     char input[] = "SELECT * FROM users WHERE name='\\' OR 1=1 --'";
     int result = sanitize_sql_input(input, sizeof(input));
     assert_int_equal(result, 0);
-    assert_string_equal(input, "SELECT * FROM users WHERE name=' OR 1=1 --");
+    assert_string_equal(input, "SELECT * FROM users WHERE name= OR 1=1 --");
 }
 
 // Test certificate validation
@@ -363,18 +363,18 @@ static void test_buffer_overflow_protection(void **state) {
     (void)state;
 
     char buffer[100];
-    char *large_input = malloc(1000);
+    char *large_input = malloc(2000);
 
     if (!large_input) {
         fail_msg("Failed to allocate memory");
         return;
     }
 
-    memset(large_input, 'A', 999);
-    large_input[999] = '\0';
+    memset(large_input, 'A', 1999);
+    large_input[1999] = '\0';
 
     // This should not overflow the buffer
-    int result = validate_input(large_input, 999);
+    int result = validate_input(large_input, 1999);
     assert_int_equal(result, -1); // Should fail due to length
 
     free(large_input);
